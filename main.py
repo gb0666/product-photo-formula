@@ -4,7 +4,10 @@ ENTRY = 'Formula: [product] centered on [clean background], [soft daylight from 
 LIMIT = 700
 
 def main():
-    assert len(ENTRY) <= LIMIT
+    if not ENTRY.strip():
+        raise ValueError("entry is empty")
+    if len(ENTRY) > LIMIT:
+        raise ValueError(f"entry is {len(ENTRY)} chars, limit is {LIMIT}")
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "entry.txt"), "w") as f:
